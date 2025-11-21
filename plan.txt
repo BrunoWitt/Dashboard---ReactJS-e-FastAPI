@@ -1,0 +1,94 @@
+===========================
+BANCO DE DADOS - DASHBOARD DE VENDAS
+===========================
+
+TABLE: users
+-------------
+id              (SERIAL, PK)
+name            (VARCHAR 100)
+email           (VARCHAR 120, UNIQUE)
+password_hash   (VARCHAR 255)
+role            (VARCHAR 20)   -> 'admin' ou 'user'
+created_at      (TIMESTAMP)
+
+TABLE: products
+-------------
+id              (SERIAL, PK)
+name            (VARCHAR 120)
+category        (VARCHAR 80)
+price           (NUMERIC 10,2)
+stock           (INT)
+created_at      (TIMESTAMP)
+
+TABLE: orders
+-------------
+id              (SERIAL, PK)
+user_id         (INT, FK -> users.id)
+total           (NUMERIC 10,2)
+status          (VARCHAR 20)     -> default 'completed'
+created_at      (TIMESTAMP)
+
+TABLE: order_items
+-------------
+id              (SERIAL, PK)
+order_id        (INT, FK -> orders.id)
+product_id      (INT, FK -> products.id)
+quantity        (INT)
+price           (NUMERIC 10,2)
+
+===========================
+OBJETIVOS DO DASHBOARD
+===========================
+
+1. Página de Login
+   - Login com email e senha
+   - Receber token JWT do backend
+   FEITO X
+
+2. Dashboard Principal
+   - Gráfico de vendas por dia (últimos 7/30 dias)
+   - Gráfico de categorias mais vendidas
+   - Cards de métricas:
+       * Total de vendas
+       * Total de pedidos
+       * Ticket médio
+       * Produtos mais vendidos
+
+3. Página de Produtos (CRUD)
+   - Listar produtos
+   - Criar novo produto
+   - Editar produto
+   - Excluir produto
+   - Buscar + filtrar por categoria
+
+4. Página de Pedidos
+   - Listagem de pedidos
+   - Ver detalhes de um pedido (itens, quantidade, usuário)
+   - Filtro por período
+
+5. Página de Usuários (CRUD básico)
+   - Listar usuários
+   - Criar / editar / excluir usuário (somente admin)
+   - Alterar role (admin/user)
+
+6. Backend (FastAPI)
+   - Autenticação com JWT
+   - Rotas protegidas
+   - Endpoints para:
+       /auth
+       /users
+       /products
+       /orders
+       /order_items
+       /stats (para gráficos)
+   - Documentação automática (Swagger)
+
+7. Infra / Extras
+   - Arquitetura organizada (frontend e backend separados)
+   - Testes simples no backend
+   - Docker opcional
+   - Deploy opcional (Render + Vercel)
+
+===========================
+FIM
+===========================
