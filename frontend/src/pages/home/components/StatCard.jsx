@@ -7,14 +7,6 @@ const StatCard = ({ title, value, percentage, positive, period }) => {
         ${Number(value).toLocaleString()}
       </span>
 
-      <div
-        className={`text-sm font-semibold px-2 py-1 rounded-md w-fit ${
-          positive ? "text-green-600 bg-green-100" : "text-red-600 bg-red-100"
-        }`}
-      >
-        {percentage}
-      </div>
-
       <span className="text-xs text-gray-500">{period}</span>
     </div>
   );
